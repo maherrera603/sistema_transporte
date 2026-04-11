@@ -7,9 +7,15 @@ Calcula la mejor ruta entre dos estaciones usando:
 - Reglas de negocio (congestion y transbordos).
 - Busqueda de costo minimo con cola de prioridad.
 
+Ademas, en este proyecto se trabajan **tres sistemas separados** que se ejecutan de forma independiente:
+
+1. Sistema inteligente basado en reglas.
+2. Modelo supervisado.
+3. Modelo no supervisado.
+
 ## Analisis del sistema
 
-El sistema esta dividido en 3 capas principales:
+El sistema inteligente basado en reglas esta dividido en 3 capas principales:
 
 1. `conocimiento.py`
 Define la base de conocimiento:
@@ -42,15 +48,19 @@ sistema_transporte/
 |- conocimiento.py
 |- reglas.py
 |- busqueda.py
+|- dataset.py
+|- modelo_supervisado.py
+|- modelo_no_supervisado.py
+|- requirements.txt
 ```
 
 ## Requisitos
 
 - Python 3.10+ (recomendado)
-- No requiere librerias externas
-- No requiere entorno virtual
+- Entorno virtual de Python (recomendado)
+- Dependencias definidas en `requirements.txt`
 
-## Instalacion (solo clonacion)
+## Instalacion
 
 1. Clona el repositorio:
 
@@ -59,17 +69,39 @@ git clone <URL_DEL_REPOSITORIO>
 cd sistema_transporte
 ```
 
-No debes instalar dependencias porque el proyecto usa solo librerias estandar de Python.
+2. Crea un entorno virtual:
 
-## Ejecucion del proyecto
+```bash
+python -m venv venv
+```
 
-Desde la carpeta del proyecto, ejecuta:
+3. Activa el entorno virtual:
+
+```bash
+# Windows (PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Linux / macOS
+source venv/bin/activate
+```
+
+4. Instala las dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Ejecucion de los sistemas
+
+Los tres sistemas se ejecutan por separado, segun el objetivo que quieras probar.
+
+1. Sistema inteligente basado en reglas:
 
 ```bash
 python main.py
 ```
 
-El programa pedira:
+Este programa pedira:
 - estacion de origen
 - estacion de destino
 
@@ -77,6 +109,18 @@ Despues mostrara:
 - mejor ruta encontrada,
 - costo total en minutos,
 - detalle por tramo (tiempo base + penalizaciones).
+
+2. Modelo supervisado (entrenamiento y prediccion):
+
+```bash
+python modelo_supervisado.py
+```
+
+3. Modelo no supervisado (clustering):
+
+```bash
+python modelo_no_supervisado.py
+```
 
 ## Estaciones disponibles
 
